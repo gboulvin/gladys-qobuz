@@ -22,6 +22,10 @@ the notes of the version's GitHub Release.
 
 - `@gladysassistant/integration-sdk` checked: `0.16.1` is already the latest release.
 
+### Fixed
+
+- Manifest: the `app_id` and `username` fields use the `string` type (the store rejected `text`).
+
 ### Removed
 
 - The template demo devices, the Open-Meteo example driver and their manifest entries, tests and documentation.

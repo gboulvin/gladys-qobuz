@@ -44,7 +44,7 @@
     },
     {
       "key": "app_id",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Application id",
         "fr": "Identifiant d'application",
@@ -67,7 +67,7 @@
     },
     {
       "key": "username",
-      "type": "text",
+      "type": "string",
       "label": {
         "en": "Username or e-mail",
         "fr": "Identifiant ou e-mail",
