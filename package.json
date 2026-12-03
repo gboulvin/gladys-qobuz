@@ -2,7 +2,7 @@
   "name": "gladys-qobuz",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Qobuz integration for Gladys Assistant: subscription, favorites and playlists.",
   "type": "module",
   "main": "index.js",
   "scripts": {

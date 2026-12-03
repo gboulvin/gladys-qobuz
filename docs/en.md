@@ -1,6 +1,6 @@
 # Qobuz
 
-Service hi-fi français
+Qobuz is a French hi-fi streaming service. This integration reads your Qobuz account from the cloud and brings it into Gladys: subscription status, number of favorite tracks, albums and artists, and number of playlists. It only reads the account, it never changes anything on it.
 
 ## Installation
 
@@ -10,11 +10,26 @@ Service hi-fi français
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Application id**: the `app_id` you use with the Qobuz API;
+- **Username or e-mail** and **Password** of your Qobuz account (the password is stored as a secret);
+- **Refresh interval**: how often the account is read (900 s by default, one minute minimum).
+
+Save, then click **Test the connection**: the integration signs in and shows the account name. The connection status of the integration follows the result.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The **Qobuz** device appears in the Discovery tab. Add it: it carries the sensors _Subscription active_, _Favorite tracks_, _Favorite albums_, _Favorite artists_ and _Playlists_, with their history.
+
+## Scenes and dashboards
+
+- **Trigger "Favorite added"**: fires when tracks, albums or artists were added to the favorites (filter by kind). Variables: `kind`, `count`, `added`.
+- **Trigger "Subscription changed"**: fires when the subscription starts or ends. Variables: `active`, `plan`.
+- **Action "Refresh the Qobuz account"**: reads the account now and updates the sensors. Outputs: `subscribed`, `favorite_tracks`, `favorite_albums`.
+- **Widget "Qobuz"**: favorites and playlists counts, subscription and account name, and a refresh button.
+
+Triggers follow the periodic read: a change is reported at the next refresh, never by a manual refresh.
 
 ## Help
 
