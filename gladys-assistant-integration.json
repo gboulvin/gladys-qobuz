@@ -3,177 +3,347 @@
   "type": "device",
   "name": "Qobuz",
   "description": {
-    "en": "Service hi-fi français",
-    "fr": "Intégration Qobuz pour Gladys Assistant.",
-    "de": "Qobuz-Integration für Gladys Assistant.",
-    "es": "Integración de Qobuz para Gladys Assistant."
+    "en": "French hi-fi streaming: account, favorites and playlists",
+    "fr": "Service hi-fi français : compte, favoris et playlists Qobuz",
+    "de": "Französisches Hi-Fi-Streaming: Konto, Favoriten, Playlists",
+    "es": "Streaming hi-fi francés: cuenta, favoritos y listas de Qobuz"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-qobuz:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-qobuz/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter your Qobuz username and password, and the application id (app_id) you use for the Qobuz API. The integration only reads your account: subscription, favorites and playlists.",
+        "fr": "Saisissez votre identifiant et votre mot de passe Qobuz, ainsi que l'identifiant d'application (app_id) de l'API Qobuz. L'intégration ne fait que lire votre compte : abonnement, favoris et playlists.",
+        "de": "Geben Sie Ihren Qobuz-Benutzernamen, Ihr Passwort und die Anwendungs-ID (app_id) der Qobuz-API ein. Die Integration liest nur Ihr Konto: Abonnement, Favoriten und Playlists.",
+        "es": "Introduzca su usuario y contraseña de Qobuz, y el ID de aplicación (app_id) de la API de Qobuz. La integración solo lee su cuenta: suscripción, favoritos y listas."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.qobuz.com/",
+          "label": {
+            "en": "Qobuz website",
+            "fr": "Site de Qobuz",
+            "de": "Qobuz-Website",
+            "es": "Sitio de Qobuz"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "app_id",
+      "type": "text",
+      "label": {
+        "en": "Application id",
+        "fr": "Identifiant d'application",
+        "de": "Anwendungs-ID",
+        "es": "ID de aplicación"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The app_id sent to the Qobuz API.",
+        "fr": "L'app_id envoyé à l'API Qobuz.",
+        "de": "Die an die Qobuz-API gesendete app_id.",
+        "es": "El app_id enviado a la API de Qobuz."
+      },
+      "placeholder": {
+        "en": "e.g. 123456789",
+        "fr": "ex. 123456789",
+        "de": "z. B. 123456789",
+        "es": "p. ej. 123456789"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "text",
+      "label": {
+        "en": "Username or e-mail",
+        "fr": "Identifiant ou e-mail",
+        "de": "Benutzername oder E-Mail",
+        "es": "Usuario o correo"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the account is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du compte, en secondes (une minute minimum).",
+        "de": "Wie oft das Konto gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la cuenta, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 900,
       "min": 60,
-      "max": 3600
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_login",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "favorite_added",
+      "label": {
+        "en": "Favorite added",
+        "fr": "Favori ajouté",
+        "de": "Favorit hinzugefügt",
+        "es": "Favorito añadido"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Tracks, albums or artists were added to the Qobuz favorites.",
+        "fr": "Des titres, albums ou artistes ont été ajoutés aux favoris Qobuz.",
+        "de": "Titel, Alben oder Künstler wurden den Qobuz-Favoriten hinzugefügt.",
+        "es": "Se añadieron pistas, álbumes o artistas a los favoritos de Qobuz."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
         },
         {
-          "key": "target",
+          "key": "kind",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Kind",
+            "fr": "Type",
+            "de": "Art",
+            "es": "Tipo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "tracks",
+              "label": {
+                "en": "Tracks",
+                "fr": "Titres",
+                "de": "Titel",
+                "es": "Pistas"
+              }
+            },
+            {
+              "value": "albums",
+              "label": {
+                "en": "Albums",
+                "fr": "Albums",
+                "de": "Alben",
+                "es": "Álbumes"
+              }
+            },
+            {
+              "value": "artists",
+              "label": {
+                "en": "Artists",
+                "fr": "Artistes",
+                "de": "Künstler",
+                "es": "Artistas"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "kind",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Kind (tracks, albums, artists)",
+            "fr": "Type (tracks, albums, artists)",
+            "de": "Art (tracks, albums, artists)",
+            "es": "Tipo (tracks, albums, artists)"
+          }
+        },
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Favorites now",
+            "fr": "Favoris actuels",
+            "de": "Aktuelle Favoriten",
+            "es": "Favoritos actuales"
+          }
+        },
+        {
+          "key": "added",
+          "type": "number",
+          "label": {
+            "en": "Number added",
+            "fr": "Nombre ajouté",
+            "de": "Anzahl hinzugefügt",
+            "es": "Cantidad añadida"
+          }
+        }
+      ]
+    },
+    {
+      "key": "subscription_changed",
+      "label": {
+        "en": "Subscription changed",
+        "fr": "Abonnement modifié",
+        "de": "Abonnement geändert",
+        "es": "Suscripción modificada"
+      },
+      "description": {
+        "en": "The Qobuz subscription started or ended.",
+        "fr": "L'abonnement Qobuz a commencé ou s'est terminé.",
+        "de": "Das Qobuz-Abonnement hat begonnen oder ist beendet.",
+        "es": "La suscripción de Qobuz empezó o terminó."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "active",
+          "type": "boolean",
+          "label": {
+            "en": "Subscription active",
+            "fr": "Abonnement actif",
+            "de": "Abonnement aktiv",
+            "es": "Suscripción activa"
+          }
+        },
+        {
+          "key": "plan",
+          "type": "string",
+          "label": {
+            "en": "Plan name",
+            "fr": "Nom de la formule",
+            "de": "Name des Abos",
+            "es": "Nombre del plan"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_account",
+      "label": {
+        "en": "Refresh the Qobuz account",
+        "fr": "Rafraîchir le compte Qobuz",
+        "de": "Qobuz-Konto aktualisieren",
+        "es": "Actualizar la cuenta de Qobuz"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the account now and update the sensors.",
+        "fr": "Lit le compte maintenant et met à jour les capteurs.",
+        "de": "Liest das Konto sofort und aktualisiert die Sensoren.",
+        "es": "Lee la cuenta ahora y actualiza los sensores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "subscribed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Subscription active",
+            "fr": "Abonnement actif",
+            "de": "Abonnement aktiv",
+            "es": "Suscripción activa"
+          }
+        },
+        {
+          "key": "favorite_tracks",
+          "type": "number",
+          "label": {
+            "en": "Favorite tracks",
+            "fr": "Titres favoris",
+            "de": "Lieblingstitel",
+            "es": "Pistas favoritas"
+          }
+        },
+        {
+          "key": "favorite_albums",
+          "type": "number",
+          "label": {
+            "en": "Favorite albums",
+            "fr": "Albums favoris",
+            "de": "Lieblingsalben",
+            "es": "Álbumes favoritos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "qobuz_status",
+      "label": {
+        "en": "Qobuz",
+        "fr": "Qobuz",
+        "de": "Qobuz",
+        "es": "Qobuz"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Favorites, playlists, subscription and a refresh button.",
+        "fr": "Favoris, playlists, abonnement et bouton de rafraîchissement.",
+        "de": "Favoriten, Playlists, Abonnement und Aktualisieren-Schaltfläche.",
+        "es": "Favoritos, listas, suscripción y botón de actualización."
+      },
+      "icon": "music",
+      "action_timeout_seconds": 30
     }
   ]
 }
